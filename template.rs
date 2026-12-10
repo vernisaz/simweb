@@ -107,10 +107,15 @@ pub fn interpolate(value: &str, args: &impl Selectable) -> String {
                 TemplateState::VarStart => state = TemplateState::InVar,
                 TemplateState::InVal => buf.push(c),
                 TemplateState::InVar => buf_var.push(c),
-                TemplateState::EscVar | TemplateState::EscEsc => {
+                TemplateState::EscEsc => {
                     buf.push('\\');
                     buf.push(c);
                     state = TemplateState::InVal
+                }
+                TemplateState::EscVar => {
+                    buf_var.push('\\');
+                    buf_var.push(c);
+                    state = TemplateState::InVar
                 }
             },
             '}' => match state {
