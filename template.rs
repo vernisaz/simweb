@@ -172,5 +172,17 @@ pub fn interpolate(value: &str, args: &impl Selectable) -> String {
             },
         }
     }
+    match state {
+        TemplateState::InVal => (),
+        TemplateState::VarStart => buf.push('$'),
+        TemplateState::InVar => {
+            buf.push('$');
+            buf.push('{');
+            buf.extend(&buf_var);
+        }
+        TemplateState::EscVar | TemplateState::EscEsc => {
+            buf.push('\\');
+        }
+    }
     buf.iter().collect()
 }
