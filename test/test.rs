@@ -53,7 +53,7 @@ impl simweb::WebPage for Page {
             "base64",
             base64_encode_with_padding("h75s!!@$#-`".as_bytes()),
         );
-        page_map.insert("url_${encode}", url_encode("@@__/"));
+        page_map.insert("\\url_${encode}\\", url_encode("@@__/"));
         page_map.insert("content",
             match &self.path {
                 Some(path) => {

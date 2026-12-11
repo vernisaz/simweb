@@ -146,7 +146,6 @@ pub fn interpolate(value: &str, args: &impl Selectable) -> String {
                 TemplateState::InVar => state = TemplateState::EscVar,
                 TemplateState::EscVar => {
                     buf_var.push(c);
-                    buf_var.push(c);
                     state = TemplateState::InVar
                 }
             },
